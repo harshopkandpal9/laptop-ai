@@ -161,3 +161,15 @@
     padding: 8px 10px 12px;
   }
 }
+.stores {
+  font-size: 12px;
+  margin-top: 6px;
+  line-height: 1.65;
+}
+.stores summary {
+  cursor: pointer;
+}
+.stores a {
+  display: block;
+  color: #59469a;
+}

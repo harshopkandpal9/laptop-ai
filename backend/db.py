@@ -2,6 +2,7 @@ import json
 import os
 from sqlalchemy import (JSON, Column, Integer, MetaData, String, Table, URL,
                         create_engine, select)
+from .offers import product
 from .local_pg import LOCAL, PASSWORD, PORT, ROOT
 
 metadata = MetaData()
@@ -48,6 +49,7 @@ def seed(engine):
             return
         data = json.loads((ROOT.parent / "data/laptops.json").read_text(encoding="utf-8-sig"))
         for i, item in enumerate(data["laptops"], 1):
+            item = product(item)
             ident = item.get("id", i)
             conn.execute(laptops.insert().values(id=ident, sku=item["sku"],
                          price_inr=item["price_inr"], details=item))

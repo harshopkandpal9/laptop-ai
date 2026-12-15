@@ -1,9 +1,27 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import offers from "../data/offers.json";
 import prompts from "../data/questions.json";
 import { type Laptop, money } from "./catalog";
 import styles from "./Chat.module.css";
 
+// Historical turns used a category URL. Resolve them by SKU, never by a model name.
+function directLink(sku: string, source?: string) {
+  const record = offers[sku as keyof typeof offers];
+  if (!record?.offers?.length) return undefined;
+  return (
+    record.offers.find((o) => o.url === source)?.url ?? record.offers[0].url
+  );
+}
+function sourceLink(source: string, laptop: Laptop) {
+  if (source.startsWith("https://store.acer.com/en-in/laptops"))
+    return laptop.product_url ?? undefined;
+  return Object.values(offers).some((row) =>
+    row.offers.some((o) => o.url === source),
+  )
+    ? source
+    : undefined;
+}
 type PickRow = Pick<
   Laptop,
   "sku" | "name" | "price_inr" | "memory" | "processor" | "graphics"
@@ -95,6 +113,10 @@ export default function Chat({
     input = useRef<HTMLInputElement>(null),
     log = useRef<HTMLDivElement>(null);
   const [text, setText] = useState("");
+  const alternatives =
+    offers[laptop.sku as keyof typeof offers]?.offers.filter(
+      (o) => o.url !== laptop.product_url,
+    ) ?? [];
   const storageKey = "orbit-chat-v1:" + laptop.sku;
   const [turns, setTurns] = useState<Turn[]>(() => {
     try {
@@ -200,6 +222,22 @@ export default function Chat({
             <span>
               {laptop.sku} · {money(laptop.price_inr)}
             </span>
+            {alternatives.length > 0 && (
+              <details className={styles.stores}>
+                <summary>Other listings for this SKU</summary>
+                {alternatives.map((o) => (
+                  <a
+                    key={o.url}
+                    href={o.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {new URL(o.url).hostname.replace(/^www\./, "")} ·{" "}
+                    {money(o.price)} ↗
+                  </a>
+                ))}
+              </details>
+            )}
           </div>
           <div className={styles.actions}>
             {turns.length > 0 && (
@@ -238,7 +276,7 @@ export default function Chat({
                 {t.picks?.map((p) => (
                   <a
                     className={styles.pick}
-                    href={p.source_url}
+                    href={directLink(p.sku, p.source_url)}
                     target="_blank"
                     rel="noreferrer"
                     key={p.sku}
@@ -252,11 +290,17 @@ export default function Chat({
                     {p.sku} ↗
                   </a>
                 ))}
-                {t.source && (
-                  <a href={t.source} target="_blank" rel="noreferrer">
-                    Acer India · catalogue source ↗
-                  </a>
-                )}
+                {!t.picks?.length &&
+                  t.source &&
+                  sourceLink(t.source, laptop) && (
+                    <a
+                      href={sourceLink(t.source, laptop)}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      View product ↗
+                    </a>
+                  )}
               </div>
             </div>
           ))}

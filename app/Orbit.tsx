@@ -228,7 +228,29 @@ export default function Orbit({ submitted = "" }: { submitted?: string }) {
               <div className="shine" />
               <Photo item={l} />
               <div className="info">
-                <h3>{l.name}</h3>
+                <h3>
+                  {l.product_url ? (
+                    <a
+                      className="product-link"
+                      href={l.product_url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={
+                        l.sku +
+                        " · " +
+                        (l.price_basis === "mode"
+                          ? "Most frequent price"
+                          : "Listed price") +
+                        " · " +
+                        l.price_checked
+                      }
+                    >
+                      {l.name} ↗
+                    </a>
+                  ) : (
+                    l.name
+                  )}
+                </h3>
                 <strong>{money(l.price_inr)}</strong>
               </div>
               <button

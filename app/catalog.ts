@@ -1,4 +1,7 @@
 export type Laptop = {
+  product_url: string | null;
+  price_basis: string;
+  price_checked: string;
   id: number;
   sku: string;
   name: string;
