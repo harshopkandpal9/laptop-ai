@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Chat from "./Chat";
 import Image from "next/image";
 import { fetchCatalogue, search, money, type Laptop } from "./catalog";
 import photos from "./photos.json";
@@ -47,6 +48,7 @@ const spots = [
 ];
 export default function Orbit({ submitted = "" }: { submitted?: string }) {
   const router = useRouter();
+  const [selected, setSelected] = useState<Laptop | null>(null);
   const [query, setQuery] = useState(submitted);
   const [laptops, setLaptops] = useState<Laptop[]>();
   const [failed, setFailed] = useState(false);
@@ -231,8 +233,8 @@ export default function Orbit({ submitted = "" }: { submitted?: string }) {
               </div>
               <button
                 className="ask"
-                aria-disabled="true"
-                title="Questions coming soon"
+                aria-haspopup="dialog"
+                onClick={() => setSelected(l)}
               >
                 <span>Ask Questions</span>
               </button>
@@ -240,6 +242,7 @@ export default function Orbit({ submitted = "" }: { submitted?: string }) {
           ))}
         </section>
       )}
+      {selected && <Chat laptop={selected} close={() => setSelected(null)} />}
     </main>
   );
 }
