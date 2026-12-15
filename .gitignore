@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Backend local runtime
+/backend/.venv/
+/backend/.local/
+/backend/node_modules/
+__pycache__/
+*.sqlite3
