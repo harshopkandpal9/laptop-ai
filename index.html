@@ -1,0 +1,179 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Laptop Discovery</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .search-bar {
+            transition: border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .search-bar:focus-within {
+            border-color: #aaaaaa;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+
+<body class="min-h-dvh bg-[#F4F3F1] text-black antialiased">
+
+    <!-- Sign Up Button -->
+
+    <header class="absolute top-0 right-0
+                   w-full flex justify-end
+                   px-5 py-5
+                   md:px-8 md:py-6">
+
+        <button
+            type="button"
+            id="signupButton"
+            class="bg-black text-white
+                   rounded-full
+                   px-6 py-3
+                   md:px-8 md:py-4
+                   text-sm md:text-base
+                   font-semibold
+                   cursor-pointer
+                   hover:bg-neutral-800
+                   transition-colors">
+
+            Sign up
+
+        </button>
+
+    </header>
+
+
+    <!-- Main Homepage -->
+
+    <main class="min-h-dvh
+                 flex items-center justify-center
+                 px-5 md:px-10
+                 pt-24 pb-24">
+
+        <section class="w-full max-w-[720px] text-center">
+
+
+            <!-- Responsive Heading -->
+
+            <h1 class="text-[34px]
+                       sm:text-[48px]
+                       md:text-[56px]
+                       lg:text-[64px]
+                       font-bold
+                       text-black
+                       tracking-[-0.045em]
+                       leading-[1.2]
+                       mb-8 md:mb-10">
+
+                Find your next
+                <br>
+                perfect laptop
+
+            </h1>
+
+
+            <!-- Responsive Search Bar -->
+
+            <form
+                id="searchForm"
+                class="search-bar
+                       w-full
+                       flex items-center gap-3
+                       bg-white
+                       border border-[#DCDCDC]
+                       rounded-full
+                       h-[60px] md:h-[70px]
+                       px-5 md:px-6">
+
+
+                <!-- Magnifying Glass -->
+
+                <svg
+                    class="w-5 h-5
+                           md:w-6 md:h-6
+                           shrink-0
+                           text-[#999999]"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8">
+
+                    <circle cx="10.5"
+                            cy="10.5"
+                            r="7"/>
+
+                    <path d="M16 16L21 21"
+                          stroke-linecap="round"/>
+
+                </svg>
+
+
+                <!-- Search Input -->
+
+                <input
+                    type="search"
+                    id="searchInput"
+                    aria-label="Search for laptops"
+                    placeholder="Search for laptops"
+                    required
+                    class="w-full min-w-0
+                           bg-transparent
+                           outline-none
+                           text-base md:text-xl
+                           text-black
+                           placeholder:text-[#999999]">
+
+            </form>
+
+            <p id="status"
+               role="status"
+               class="mt-4 min-h-5
+                      text-sm text-neutral-500">
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JavaScript -->
+
+    <script>
+        const status = document.getElementById("status");
+
+        document.getElementById("searchForm")
+            .addEventListener("submit", function(event) {
+
+                event.preventDefault();
+
+                status.textContent =
+                    "Search backend is not connected yet.";
+            });
+
+        document.getElementById("signupButton")
+            .addEventListener("click", function() {
+
+                status.textContent =
+                    "Sign up backend is not connected yet.";
+            });
+    </script>
+
+</body>
+
+</html>
